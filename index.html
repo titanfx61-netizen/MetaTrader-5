@@ -5,60 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My MT5 Clone</title>
 <style>
-  /* ===== MT5 MOBILE LIGHT THEME ===== */
   :root {
-    --blue: #1E88E5;   /* the blue used for prices & active tab */
-    --red:  #d32f2f;   /* the red used for "sell" */
-    --text: #202124;   /* main black text */
-    --gray: #5f6368;   /* secondary gray text */
-    --line: #e8e8e8;   /* thin dividers */
-    --dot:  #cfcfcf;   /* the dotted leader color */
+    --blue:#1E88E5; --red:#d32f2f; --green:#2e9e5b;
+    --text:#202124; --gray:#5f6368; --line:#e8e8e8; --dot:#cfcfcf;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: #fff; color: var(--text);
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    padding-bottom: 75px; /* room for the bottom nav */
-  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--text);
+    font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; padding-bottom:75px; }
 
   /* ===== TOP BAR ===== */
-  .topbar { display: flex; align-items: center; padding: 12px 14px; gap: 14px; }
-  .menu { font-size: 24px; color: var(--text); }
-  .title-block { flex: 1; }
-  .title-block .t1 { font-weight: 700; font-size: 17px; }
-  .title-block .t2 { font-weight: 700; font-size: 17px; color: var(--blue); }
-  .icon-btn svg { width: 24px; height: 24px; stroke: var(--gray); fill: none;
-                  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .topbar { display:flex; align-items:center; padding:12px 14px; gap:14px; }
+  .menu { font-size:24px; }
+  .title-block { flex:1; }
+  .title-block .t1 { font-weight:700; font-size:17px; }
+  .title-block .t2 { font-weight:700; font-size:17px; color:var(--blue); }
+  .icon-btn svg { width:24px; height:24px; stroke:var(--gray); fill:none;
+    stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
-  /* ===== ACCOUNT SUMMARY (dotted leaders) ===== */
-  .row { display: flex; align-items: center; padding: 7px 16px; }
-  .row .lbl { font-weight: 700; }
-  .row .dots { flex: 1; height: 0; border-bottom: 1px dotted var(--dot); margin: 0 8px; }
-  .row .val { font-weight: 700; }
+  /* ===== SUMMARY ROWS ===== */
+  .row { display:flex; align-items:center; padding:7px 16px; }
+  .row .lbl { font-weight:700; }
+  .row .dots { flex:1; height:0; border-bottom:1px dotted var(--dot); margin:0 8px; }
+  .row .val { font-weight:700; }
 
   /* ===== POSITIONS ===== */
-  .pos-head { display: flex; justify-content: space-between;
-              padding: 14px 16px 6px; color: var(--gray); font-weight: 700; }
-  .pos { display: flex; justify-content: space-between; padding: 11px 16px;
-         border-bottom: 1px solid var(--line); }
-  .pos .l1 { font-weight: 700; }
-  .pos .l1 .sell { color: var(--red); }
-  .pos .l2 { color: var(--gray); font-size: 13px; margin-top: 3px; }
-  .pos .pl { color: var(--blue); font-weight: 700; align-self: center; }
+  .pos-head { display:flex; justify-content:space-between; padding:14px 16px 6px;
+    color:var(--gray); font-weight:700; }
+  .pos { display:flex; justify-content:space-between; padding:11px 16px;
+    border-bottom:1px solid var(--line); }
+  .pos .l1 { font-weight:700; }
+  .pos .l1 .sell { color:var(--red); }
+  .pos .l1 .buy  { color:var(--green); }
+  .pos .l2 { color:var(--gray); font-size:13px; margin-top:3px; }
+  .pos .pl { color:var(--blue); font-weight:700; align-self:center; }
 
   /* ===== BOTTOM NAV ===== */
-  .bottombar { position: fixed; bottom: 0; left: 0; right: 0; display: flex;
-               background: #fff; border-top: 1px solid var(--line); padding: 7px 0 9px; }
-  .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center;
-              gap: 4px; color: var(--gray); font-size: 11px; position: relative; }
-  .nav-item.active { color: var(--blue); }
-  .nav-item svg { width: 24px; height: 24px; stroke: currentColor; fill: none;
-                  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .pill { background: #e8f0fe; color: var(--blue); padding: 2px 12px;
-          border-radius: 12px; font-weight: 700; }
-  .badge { position: absolute; top: -3px; right: 26%; background: var(--red);
-           color: #fff; font-size: 10px; width: 16px; height: 16px; border-radius: 50%;
-           display: flex; align-items: center; justify-content: center; }
+  .bottombar { position:fixed; bottom:0; left:0; right:0; display:flex;
+    background:#fff; border-top:1px solid var(--line); padding:7px 0 9px; }
+  .nav-item { flex:1; display:flex; flex-direction:column; align-items:center;
+    gap:4px; color:var(--gray); font-size:11px; position:relative; }
+  .nav-item.active { color:var(--blue); }
+  .nav-item svg { width:24px; height:24px; stroke:currentColor; fill:none;
+    stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .pill { background:#e8f0fe; color:var(--blue); padding:2px 12px; border-radius:12px; font-weight:700; }
+  .badge { position:absolute; top:-3px; right:26%; background:var(--red); color:#fff;
+    font-size:10px; width:16px; height:16px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; }
+
+  /* ===== NEW ORDER SCREEN (hidden until + is tapped) ===== */
+  .order-screen { display:none; position:fixed; inset:0; background:#fff; z-index:50;
+    flex-direction:column; }
+  .order-screen.open { display:flex; }
+  .order-top { display:flex; align-items:center; gap:14px; padding:12px 14px;
+    border-bottom:1px solid var(--line); font-weight:700; }
+  .back { font-size:24px; color:var(--gray); cursor:pointer; }
+  .order-body { flex:1; overflow-y:auto; }
+  .sym-row { display:flex; justify-content:space-between; padding:14px 16px;
+    border-bottom:1px solid var(--line); font-weight:700; font-size:15px; }
+  .sym-row .arrow { color:var(--gray); }
+  .type-tabs { display:flex; border-bottom:1px solid var(--line); }
+  .type-tabs span { flex:1; text-align:center; padding:10px; color:var(--gray); font-size:13px; }
+  .type-tabs span.on { color:var(--blue); border-bottom:2px solid var(--blue); font-weight:700; }
+  .field { display:flex; justify-content:space-between; align-items:center;
+    padding:13px 16px; border-bottom:1px solid var(--line); }
+  .field .name { color:var(--gray); font-size:14px; }
+  .stepper { display:flex; align-items:center; gap:18px; font-weight:700; }
+  .stepper button { width:30px; height:30px; border:none; background:#f1f3f4;
+    border-radius:6px; font-size:18px; cursor:pointer; }
+  .order-actions { display:flex; }
+  .order-actions button { flex:1; border:none; color:#fff; font-weight:700;
+    font-size:16px; padding:16px; cursor:pointer; }
+  .btn-sell { background:var(--red); }
+  .btn-buy  { background:var(--green); }
 </style>
 </head>
 <body>
@@ -66,19 +84,13 @@
   <!-- TOP BAR -->
   <div class="topbar">
     <div class="menu">☰</div>
-    <div class="title-block">
-      <div class="t1">Trade</div>
-      <div class="t2">0.20 USD</div>
-    </div>
-    <div class="icon-btn">
-      <svg viewBox="0 0 24 24"><path d="M7 4v16M7 4 4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>
-    </div>
-    <div class="icon-btn">
-      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg>
-    </div>
+    <div class="title-block"><div class="t1">Trade</div><div class="t2">0.20 USD</div></div>
+    <div class="icon-btn"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 4 4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg></div>
+    <!-- THE + BUTTON now opens the order screen -->
+    <div class="icon-btn" onclick="openOrder()"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></div>
   </div>
 
-  <!-- ACCOUNT SUMMARY -->
+  <!-- SUMMARY -->
   <div class="row"><span class="lbl">Balance:</span><span class="dots"></span><span class="val">351.97</span></div>
   <div class="row"><span class="lbl">Equity:</span><span class="dots"></span><span class="val">352.17</span></div>
   <div class="row"><span class="lbl">Margin:</span><span class="dots"></span><span class="val">45.56</span></div>
@@ -87,52 +99,70 @@
 
   <!-- POSITIONS -->
   <div class="pos-head"><span>Positions</span><span>⋯</span></div>
-
-  <div class="pos">
-    <div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.541 → 3 644.538</div></div>
-    <div class="pl">0.00</div>
-  </div>
-  <div class="pos">
-    <div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.541 → 3 644.538</div></div>
-    <div class="pl">0.00</div>
-  </div>
-  <div class="pos">
-    <div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.541 → 3 644.538</div></div>
-    <div class="pl">0.00</div>
-  </div>
-  <div class="pos">
-    <div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.541 → 3 644.538</div></div>
-    <div class="pl">0.00</div>
-  </div>
-  <div class="pos">
-    <div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.744 → 3 644.538</div></div>
-    <div class="pl">0.20</div>
+  <div id="positions">
+    <div class="pos"><div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.541 → 3 644.538</div></div><div class="pl">0.00</div></div>
+    <div class="pos"><div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.541 → 3 644.538</div></div><div class="pl">0.00</div></div>
+    <div class="pos"><div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.541 → 3 644.538</div></div><div class="pl">0.00</div></div>
+    <div class="pos"><div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.541 → 3 644.538</div></div><div class="pl">0.00</div></div>
+    <div class="pos"><div><div class="l1">XAUUSDm, <span class="sell">sell 0.01</span></div><div class="l2">3 644.744 → 3 644.538</div></div><div class="pl">0.20</div></div>
   </div>
 
   <!-- BOTTOM NAV -->
   <div class="bottombar">
-    <div class="nav-item">
-      <svg viewBox="0 0 24 24"><path d="M8 5v14M8 5 5.5 7.5M8 5l2.5 2.5M16 19V5M16 19l-2.5-2.5M16 19l2.5-2.5"/></svg>
-      Quotes
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M8 5v14M8 5 5.5 7.5M8 5l2.5 2.5M16 19V5M16 19l-2.5-2.5M16 19l2.5-2.5"/></svg>Quotes</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M7 3v4M7 17v4"/><rect x="5" y="7" width="4" height="10"/><path d="M17 3v6M17 15v6"/><rect x="15" y="9" width="4" height="6"/></svg>Charts</div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg><span class="pill">0.20</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3v3h3"/></svg>History</div>
+    <div class="nav-item"><span class="badge">1</span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4V5z"/></svg>Messages</div>
+  </div>
+
+  <!-- ===== THE NEW ORDER SCREEN ===== -->
+  <div class="order-screen" id="orderScreen">
+    <div class="order-top"><span class="back" onclick="closeOrder()">←</span> New Order</div>
+    <div class="order-body">
+      <div class="sym-row"><span>XAUUSDm</span><span class="arrow">▾</span></div>
+      <div class="type-tabs"><span class="on">Market</span><span>Limit</span><span>Stop</span></div>
+      <div class="field"><span class="name">Volume</span>
+        <div class="stepper">
+          <button onclick="changeVol(-0.01)">−</button>
+          <span id="vol">0.01</span>
+          <button onclick="changeVol(0.01)">+</button>
+        </div>
+      </div>
+      <div class="field"><span class="name">Stop Loss</span><span>—</span></div>
+      <div class="field"><span class="name">Take Profit</span><span>—</span></div>
+      <div class="field"><span class="name">Price</span><span>3 644.538</span></div>
     </div>
-    <div class="nav-item">
-      <svg viewBox="0 0 24 24"><path d="M7 3v4M7 17v4"/><rect x="5" y="7" width="4" height="10"/><path d="M17 3v6M17 15v6"/><rect x="15" y="9" width="4" height="6"/></svg>
-      Charts
-    </div>
-    <div class="nav-item active">
-      <svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/><circle cx="4" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="9" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="13" cy="15" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg>
-      <span class="pill">0.20</span>
-    </div>
-    <div class="nav-item">
-      <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3v3h3"/></svg>
-      History
-    </div>
-    <div class="nav-item">
-      <span class="badge">1</span>
-      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4V5z"/></svg>
-      Messages
+    <div class="order-actions">
+      <button class="btn-sell" onclick="placeTrade('sell')">SELL</button>
+      <button class="btn-buy"  onclick="placeTrade('buy')">BUY</button>
     </div>
   </div>
+
+  <script>
+    let volume = 0.01;
+
+    function openOrder()  { document.getElementById('orderScreen').classList.add('open'); }
+    function closeOrder() { document.getElementById('orderScreen').classList.remove('open'); }
+
+    function changeVol(step) {
+      volume = Math.max(0.01, +(volume + step).toFixed(2));
+      document.getElementById('vol').textContent = volume.toFixed(2);
+    }
+
+    function placeTrade(type) {
+      // Build a new position row in the same style as the others
+      const row = document.createElement('div');
+      row.className = 'pos';
+      row.innerHTML =
+        '<div><div class="l1">XAUUSDm, <span class="' + type + '">' + type + ' ' + volume.toFixed(2) + '</span></div>' +
+        '<div class="l2">3 644.538 → 3 644.538</div></div>' +
+        '<div class="pl">0.00</div>';
+      // Add it to the top of the list
+      document.getElementById('positions').prepend(row);
+      closeOrder(); // go back to the main screen
+    }
+  </script>
 
 </body>
 </html>
