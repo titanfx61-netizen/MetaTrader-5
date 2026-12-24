@@ -5,27 +5,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My MT5 Clone</title>
     <style>
-        /* This gives us the classic MT5 dark background */
+        /* Base MT5 Dark Theme */
         body {
             background-color: #1E222D;
             color: #D1D4DC;
             font-family: Arial, sans-serif;
             margin: 0;
-            padding: 20px;
+            padding: 0;
         }
         
-        /* This styles our title */
-        h1 {
+        /* The top bar of the panel */
+        .header {
             color: #FFFFFF;
-            border-bottom: 2px solid #2B2B43;
-            padding-bottom: 10px;
+            background-color: #2B2B43;
+            padding: 8px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            border-bottom: 1px solid #1E222D;
         }
+
+        /* Table styling to look like MT5 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        /* Column headers (Symbol, Bid, Ask) */
+        th {
+            text-align: left;
+            padding: 5px 15px;
+            background-color: #252536;
+            color: #888888;
+            font-weight: normal;
+            border-bottom: 1px solid #1E222D;
+        }
+        th.num { text-align: right; }
+
+        /* Table rows and cells */
+        td {
+            padding: 6px 15px;
+            border-bottom: 1px solid #2B2B43;
+        }
+        td.num { 
+            text-align: right; 
+            font-family: monospace; /* Makes numbers line up perfectly */
+        }
+
+        /* The Classic MT5 Colors */
+        .green { color: #26A69A; } /* Classic MT5 Green */
+        .red { color: #EF5350; }   /* Classic MT5 Red */
+
+        /* Hover effect when you move your mouse over a row */
+        tr:hover { background-color: #2B2B43; }
     </style>
 </head>
 <body>
 
-    <h1>Market Watch</h1>
-    <p>This is where our live currency pairs will go.</p>
+    <!-- The Header -->
+    <div class="header">Market Watch</div>
+
+    <!-- The Price List -->
+    <table>
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th class="num">Bid</th>
+                <th class="num">Ask</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>EURUSD</td>
+                <td class="num green">1.08542</td>
+                <td class="num red">1.08555</td>
+            </tr>
+            <tr>
+                <td>GBPUSD</td>
+                <td class="num green">1.26310</td>
+                <td class="num red">1.26330</td>
+            </tr>
+            <tr>
+                <td>XAUUSD</td>
+                <td class="num green">2045.50</td>
+                <td class="num red">2045.80</td>
+            </tr>
+            <tr>
+                <td>BTCUSD</td>
+                <td class="num green">43250.5</td>
+                <td class="num red">43255.0</td>
+            </tr>
+        </tbody>
+    </table>
 
 </body>
 </html>
