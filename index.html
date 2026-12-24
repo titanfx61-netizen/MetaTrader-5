@@ -12,91 +12,228 @@
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
+            height: 100vh; /* Full screen height */
+            display: flex;
+            flex-direction: column;
         }
-        
-        /* The top bar of the panel */
-        .header {
-            color: #FFFFFF;
+
+        /* TOP BAR (Account Info) */
+        .top-bar {
             background-color: #2B2B43;
-            padding: 8px 15px;
-            font-size: 14px;
-            font-weight: bold;
-            border-bottom: 1px solid #1E222D;
-        }
-
-        /* Table styling to look like MT5 */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-        
-        /* Column headers (Symbol, Bid, Ask) */
-        th {
-            text-align: left;
             padding: 5px 15px;
-            background-color: #252536;
-            color: #888888;
-            font-weight: normal;
+            font-size: 13px;
             border-bottom: 1px solid #1E222D;
+            display: flex;
+            justify-content: space-between;
         }
-        th.num { text-align: right; }
+        .balance { color: #26A69A; font-weight: bold; }
 
-        /* Table rows and cells */
-        td {
-            padding: 6px 15px;
+        /* MAIN AREA (Left and Middle) */
+        .main-area {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* LEFT: Market Watch */
+        .market-watch {
+            width: 250px;
+            border-right: 1px solid #2B2B43;
+            display: flex;
+            flex-direction: column;
+        }
+        .panel-header {
+            background-color: #252536;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #888888;
             border-bottom: 1px solid #2B2B43;
         }
-        td.num { 
-            text-align: right; 
-            font-family: monospace; /* Makes numbers line up perfectly */
+        .asset-list { flex: 1; overflow-y: auto; }
+        
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th { text-align: left; padding: 4px 10px; color: #888888; font-weight: normal; position: sticky; top: 0; background: #252536;}
+        th.num { text-align: right; }
+        td { padding: 5px 10px; border-bottom: 1px solid #1E222D; cursor: pointer; }
+        td.num { text-align: right; font-family: monospace; }
+        
+        .green { color: #26A69A; } 
+        .red { color: #EF5350; }   
+        tr:hover { background-color: #2B2B43; }
+
+        /* MIDDLE: Chart Area (Placeholder for now) */
+        .chart-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 24px;
+            border-bottom: 1px solid #2B2B43;
         }
 
-        /* The Classic MT5 Colors */
-        .green { color: #26A69A; } /* Classic MT5 Green */
-        .red { color: #EF5350; }   /* Classic MT5 Red */
-
-        /* Hover effect when you move your mouse over a row */
-        tr:hover { background-color: #2B2B43; }
+        /* BOTTOM: Terminal */
+        .terminal {
+            height: 200px;
+            background-color: #1E222D;
+            border-top: 1px solid #2B2B43;
+            display: flex;
+            flex-direction: column;
+        }
+        .terminal-tabs {
+            display: flex;
+            background-color: #252536;
+            border-bottom: 1px solid #2B2B43;
+        }
+        .tab {
+            padding: 5px 15px;
+            font-size: 12px;
+            color: #888888;
+            cursor: pointer;
+            border-right: 1px solid #1E222D;
+        }
+        .tab.active { color: #D1D4DC; background-color: #1E222D; }
+        
+        .trade-content { flex: 1; overflow-y: auto; padding: 10px; }
+        .trade-table th { background: #1E222D; }
+        .trade-table td { border-bottom: 1px solid #2B2B43; }
+        
+        /* Action Buttons */
+        .action-btn {
+            padding: 2px 8px;
+            font-size: 11px;
+            border: none;
+            cursor: pointer;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .btn-buy { background-color: #26A69A; color: white; }
+        .btn-sell { background-color: #EF5350; color: white; }
     </style>
 </head>
 <body>
 
-    <!-- The Header -->
-    <div class="header">Market Watch</div>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <span>Account: <strong>12345678</strong> | Server: <strong>MyDemoServer</strong></span>
+        <span>Balance: <span class="balance" id="balance">$10,000.00</span></span>
+    </div>
 
-    <!-- The Price List -->
-    <table>
-        <thead>
-            <tr>
-                <th>Symbol</th>
-                <th class="num">Bid</th>
-                <th class="num">Ask</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>EURUSD</td>
-                <td class="num green">1.08542</td>
-                <td class="num red">1.08555</td>
-            </tr>
-            <tr>
-                <td>GBPUSD</td>
-                <td class="num green">1.26310</td>
-                <td class="num red">1.26330</td>
-            </tr>
-            <tr>
-                <td>XAUUSD</td>
-                <td class="num green">2045.50</td>
-                <td class="num red">2045.80</td>
-            </tr>
-            <tr>
-                <td>BTCUSD</td>
-                <td class="num green">43250.5</td>
-                <td class="num red">43255.0</td>
-            </tr>
-        </tbody>
-    </table>
+    <!-- MAIN AREA -->
+    <div class="main-area">
+        
+        <!-- LEFT: MARKET WATCH -->
+        <div class="market-watch">
+            <div class="panel-header">Market Watch</div>
+            <div class="asset-list">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th class="num">Bid</th>
+                            <th class="num">Ask</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>EURUSD</td>
+                            <td class="num green">1.08542</td>
+                            <td class="num red">1.08555</td>
+                            <td><button class="action-btn btn-buy" onclick="openTrade('EURUSD', 'Buy', 1.08555)">Buy</button></td>
+                        </tr>
+                        <tr>
+                            <td>GBPUSD</td>
+                            <td class="num green">1.26310</td>
+                            <td class="num red">1.26330</td>
+                            <td><button class="action-btn btn-buy" onclick="openTrade('GBPUSD', 'Buy', 1.26330)">Buy</button></td>
+                        </tr>
+                        <tr>
+                            <td>XAUUSD</td>
+                            <td class="num green">2045.50</td>
+                            <td class="num red">2045.80</td>
+                            <td><button class="action-btn btn-buy" onclick="openTrade('XAUUSD', 'Buy', 2045.80)">Buy</button></td>
+                        </tr>
+                        <tr>
+                            <td>BTCUSD</td>
+                            <td class="num green">43250.5</td>
+                            <td class="num red">43255.0</td>
+                            <td><button class="action-btn btn-buy" onclick="openTrade('BTCUSD', 'Buy', 43255.0)">Buy</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MIDDLE: CHART PLACEHOLDER -->
+        <div class="chart-area">
+            [ Chart Engine Goes Here ]
+        </div>
+
+    </div>
+
+    <!-- BOTTOM: TERMINAL -->
+    <div class="terminal">
+        <div class="terminal-tabs">
+            <div class="tab active">Trade</div>
+            <div class="tab">Exposure</div>
+            <div class="tab">Journal</div>
+            <div class="tab">Alerts</div>
+        </div>
+        <div class="trade-content">
+            <table class="trade-table">
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Symbol</th>
+                        <th>Type</th>
+                        <th>Volume</th>
+                        <th>Price</th>
+                        <th>Profit</th>
+                    </tr>
+                </thead>
+                <tbody id="trade-body">
+                    <!-- Trades will appear here -->
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #555; padding: 20px;">No open trades. Click 'Buy' in Market Watch to start!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- THE "MAGIC" (JavaScript) -->
+    <script>
+        let ticketNumber = 1000;
+
+        function openTrade(symbol, type, price) {
+            // 1. Get the table body where we show trades
+            const tradeBody = document.getElementById('trade-body');
+            
+            // 2. If the "No open trades" message is there, remove it
+            if (ticketNumber === 1000) {
+                tradeBody.innerHTML = '';
+            }
+
+            // 3. Create a new row for our trade
+            const newRow = document.createElement('tr');
+            ticketNumber++;
+            
+            // 4. Fill the row with data
+            newRow.innerHTML = `
+                <td>${ticketNumber}</td>
+                <td>${symbol}</td>
+                <td class="${type === 'Buy' ? 'green' : 'red'}">${type}</td>
+                <td>0.10</td>
+                <td>${price}</td>
+                <td class="green">$0.00</td>
+            `;
+
+            // 5. Add the row to the table
+            tradeBody.appendChild(newRow);
+        }
+    </script>
 
 </body>
 </html>
